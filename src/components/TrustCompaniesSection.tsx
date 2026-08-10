@@ -64,7 +64,7 @@ export const TrustCompaniesSection: React.FC = () => {
         {/* Corporate Trust Banner */}
         <div className="mt-12 p-6 rounded-2xl bg-white border border-slate-200 text-center shadow-sm">
           <h3 className="text-lg font-bold text-slate-900">
-            Mais de <span className="text-emerald-700 font-extrabold">+150 empresas atendidas</span> em todo o Brasil
+            <span className="text-emerald-700 font-extrabold">+150 empresas atendidas</span> em todo o Brasil
           </h3>
         </div>
 

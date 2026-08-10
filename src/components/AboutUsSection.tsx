@@ -28,15 +28,15 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ onOpenCtaModal }
         </div>
 
         {/* Highlights & Metrics Cards */}
-        <div className="mt-12 max-w-4xl mx-auto">
-          <div className="bg-white/95 border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-md">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-12 max-w-5xl mx-auto">
+          <div className="bg-white/95 border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-md">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
               <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-center space-y-1">
                 <span className="block text-2xl sm:text-3xl font-black text-emerald-700">+19 Anos</span>
                 <span className="text-xs sm:text-sm font-bold text-slate-700">de história</span>
               </div>
               <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-center space-y-1">
-                <span className="block text-2xl sm:text-3xl font-black text-emerald-700">+20 Mil</span>
+                <span className="block text-2xl sm:text-3xl font-black text-emerald-700">+25 Mil</span>
                 <span className="text-xs sm:text-sm font-bold text-slate-700">alunos formados</span>
               </div>
               <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-center space-y-1">
@@ -44,8 +44,12 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ onOpenCtaModal }
                 <span className="text-xs sm:text-sm font-bold text-slate-700">empresas atendidas</span>
               </div>
               <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-center space-y-1">
-                <span className="block text-2xl sm:text-3xl font-black text-emerald-700">+1 Bi</span>
-                <span className="text-xs sm:text-sm font-bold text-slate-700">de receita incremental gerada</span>
+                <span className="block text-xl sm:text-2xl lg:text-3xl font-black text-emerald-700">+1 BILHÃO</span>
+                <span className="text-xs sm:text-sm font-bold text-slate-700">de receita incremental</span>
+              </div>
+              <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 text-center space-y-1 col-span-2 sm:col-span-1">
+                <span className="block text-2xl sm:text-3xl font-black text-emerald-700">+ de 40</span>
+                <span className="text-xs sm:text-sm font-bold text-slate-700">segmentos diferentes</span>
               </div>
             </div>
 

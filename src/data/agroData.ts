@@ -1,10 +1,11 @@
 import { Testimonial, VideoTestimonial, AgroSegment, TrustedCompany, FaqItem } from '../types';
 
 export const HERO_STATS = [
-  { value: '+20.000', label: 'Alunos Capacitados no Agro' },
+  { value: '+25.000', label: 'Alunos Capacitados no Agro' },
   { value: '98,7%', label: 'Índice de Satisfação de Clientes' },
   { value: '+19 Anos', label: 'de Liderança em Capacitação Agro' },
-  { value: '+1B', label: 'em Vendas Incrementais Geradas' },
+  { value: '+1 BILHÃO', label: 'em Vendas Incrementais Geradas' },
+  { value: '+ de 40', label: 'Segmentos diferentes' },
 ];
 
 export const AGRO_SEGMENTS: AgroSegment[] = [
