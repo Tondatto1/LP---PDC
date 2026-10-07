@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, History } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface AboutUsSectionProps {
   onOpenCtaModal: () => void;
@@ -13,11 +13,6 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ onOpenCtaModal }
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-300 text-emerald-800 text-xs font-extrabold uppercase tracking-widest">
-            <History className="w-4 h-4" />
-            <span>Pioneirismo & Tradição no Agro</span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
             QUEM SOMOS?
           </h2>
@@ -62,10 +57,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({ onOpenCtaModal }
         </div>
 
         {/* Section CTA */}
-        <div className="mt-16 text-center space-y-4">
-          <p className="text-slate-700 font-medium text-base">
-            Leve a metodologia líder de vendas do agronegócio para dentro da sua empresa.
-          </p>
+        <div className="mt-16 text-center">
           <div>
             <button
               onClick={onOpenCtaModal}
