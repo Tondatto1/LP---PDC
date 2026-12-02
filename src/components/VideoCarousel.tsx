@@ -23,7 +23,7 @@ export const VideoCarousel: React.FC<VideoCarouselProps> = ({ videos, aspectRati
     const firstCard = scrollRef.current.firstElementChild as HTMLElement;
     const cardWidth = firstCard ? firstCard.offsetWidth : 320;
     const index = Math.round(scrollLeft / (cardWidth + 24));
-    setCurrentIndex(Math.min(Math.max(0, index), videos.length - 1));
+    setCurrentIndex(Math.min(Math.max(0, index), Math.max(0, videos.length - 1)));
   };
 
   useEffect(() => {

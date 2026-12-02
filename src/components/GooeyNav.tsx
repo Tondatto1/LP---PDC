@@ -64,6 +64,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
       element.classList.remove('active');
 
       setTimeout(() => {
+        if (!element.isConnected) return;
         const particle = document.createElement('span');
         const point = document.createElement('span');
         particle.classList.add('particle');
@@ -80,11 +81,15 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
         particle.appendChild(point);
         element.appendChild(particle);
         requestAnimationFrame(() => {
-          element.classList.add('active');
+          if (element.isConnected) {
+            element.classList.add('active');
+          }
         });
         setTimeout(() => {
           try {
-            element.removeChild(particle);
+            if (particle.parentNode === element) {
+              element.removeChild(particle);
+            }
           } catch {
             // Do nothing
           }
@@ -106,7 +111,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
     };
     Object.assign(filterRef.current.style, styles);
     Object.assign(textRef.current.style, styles);
-    textRef.current.innerText = element.innerText;
+    textRef.current.textContent = element.textContent || element.innerText;
   };
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {

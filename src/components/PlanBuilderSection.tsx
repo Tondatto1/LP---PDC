@@ -10,20 +10,22 @@ import {
   ArrowRight
 } from 'lucide-react';
 import ScrollStack, { ScrollStackItem } from './ScrollStack';
+import { useBookingDestination } from '../utils/bookingTracking';
 
 interface PlanBuilderSectionProps {
-  onOpenCtaModal: (planName?: string) => void;
+  onOpenCtaModal?: (planName?: string) => void;
 }
 
-export const PlanBuilderSection: React.FC<PlanBuilderSectionProps> = ({ onOpenCtaModal }) => {
+export const PlanBuilderSection: React.FC<PlanBuilderSectionProps> = () => {
+  const booking = useBookingDestination();
   // 6 Deliverables of the Program
   const deliverables = [
     {
       id: 'presencial',
       icon: Presentation,
-      title: 'Treinamento presencial - 32h de treinamento',
-      description: 'Imersão prática presencial para aplicação direta de metodologias e vivência em campo.',
-      highlight: '32h de Imersão',
+      title: 'Treinamento presencial',
+      description: 'Imersão prática presencial com carga horária definida de acordo com a necessidade da empresa, para aplicação direta de metodologias e vivência em campo.',
+      highlight: 'Conforme necessidade',
     },
     {
       id: 'ia',
@@ -74,16 +76,14 @@ export const PlanBuilderSection: React.FC<PlanBuilderSectionProps> = ({ onOpenCt
           </h2>
           
           {/* Highlighted Duration (Clean Typographic Highlight) */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-slate-700 text-sm sm:text-base">
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600" />
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-slate-700 text-sm sm:text-base">
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600 shrink-0" />
               <span className="text-slate-600 font-bold uppercase tracking-wider text-xs sm:text-sm">Duração:</span>
-              <span className="text-emerald-900 font-black text-base sm:text-lg">4, 6 ou 8 meses</span>
+              <span className="text-emerald-900 font-black text-base sm:text-lg">
+                Depende do diagnóstico e da necessidade da empresa
+              </span>
             </div>
-            <span className="text-slate-300 hidden sm:inline">•</span>
-            <span className="text-slate-500 text-xs sm:text-sm font-normal">
-              (De acordo com a complexidade e necessidade da empresa)
-            </span>
           </div>
         </div>
 
@@ -127,13 +127,15 @@ export const PlanBuilderSection: React.FC<PlanBuilderSectionProps> = ({ onOpenCt
 
         {/* CTA Button */}
         <div className="mt-16 text-center">
-          <button
-            onClick={() => onOpenCtaModal('Estrutura do Programa')}
+          <a
+            href={booking.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-8 sm:px-10 py-4 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base uppercase tracking-wider rounded-2xl border border-emerald-300/60 ring-2 ring-emerald-500/20 shadow-lg shadow-emerald-600/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
-            <span>FALAR COM CONSULTOR</span>
+            <span>AGENDAR DIAGNÓSTICO</span>
             <ArrowRight className="w-5 h-5" />
-          </button>
+          </a>
         </div>
 
       </div>

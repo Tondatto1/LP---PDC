@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { TargetSection } from './components/TargetSection';
@@ -8,28 +8,12 @@ import { AboutUsSection } from './components/AboutUsSection';
 import { PlanBuilderSection } from './components/PlanBuilderSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { LeadModal } from './components/LeadModal';
 
 export default function App() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPlanName, setSelectedPlanName] = useState<string | undefined>();
-
-  const handleOpenModal = (planName?: string) => {
-    setSelectedPlanName(planName);
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setSelectedPlanName(undefined);
-  };
-
   const handleScrollToPlan = () => {
     const section = document.getElementById('planos');
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setIsModalOpen(true);
     }
   };
 
@@ -55,7 +39,7 @@ export default function App() {
         <AboutUsSection onOpenCtaModal={handleScrollToPlan} />
 
         {/* 6ª SEÇÃO: Personalize Seu Plano */}
-        <PlanBuilderSection onOpenCtaModal={(planName) => handleOpenModal(planName)} />
+        <PlanBuilderSection />
 
         {/* 7ª SEÇÃO: FAQ */}
         <FaqSection onOpenCtaModal={handleScrollToPlan} />
@@ -63,13 +47,6 @@ export default function App() {
 
       {/* RODAPÉ */}
       <Footer onOpenCtaModal={handleScrollToPlan} />
-
-      {/* Interactive Lead Proposal Modal */}
-      <LeadModal
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        defaultPlan={selectedPlanName}
-      />
     </div>
   );
 }

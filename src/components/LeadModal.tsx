@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, Shield, ArrowRight, Building2, Phone, Mail, User, Sparkles } from 'lucide-react';
 import { LeadFormData } from '../types';
+import { resolveBookingDestination, useBookingDestination } from '../utils/bookingTracking';
 
 interface LeadModalProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface LeadModalProps {
 }
 
 export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, defaultPlan }) => {
+  const booking = useBookingDestination();
   const [formData, setFormData] = useState<LeadFormData>({
     fullName: '',
     email: '',
@@ -74,15 +76,13 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, defaultPl
       }
     }
 
-    // Construct WhatsApp URL
-    const message = `Olá, venho através da página. Gostaria de falar com consultor.`;
-    const waUrl = `https://wa.me/5567998190294?text=${encodeURIComponent(message)}`;
+    // Resolve dynamic destination URL (partner calendar or default WhatsApp)
+    const destination = resolveBookingDestination();
 
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
-      // External action: open WhatsApp in a new window/tab
-      window.open(waUrl, '_blank');
+      window.open(destination.url, '_blank', 'noopener,noreferrer');
     }, 400);
   };
 
@@ -115,7 +115,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, defaultPl
           </div>
 
           <h3 className="text-xl font-extrabold tracking-tight text-white leading-snug">
-            Preencha os dados abaixo para falar diretamente com nosso consultor.
+            Preencha os dados abaixo para agendar seu diagnóstico.
           </h3>
         </div>
 
@@ -127,20 +127,22 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, defaultPl
                 <CheckCircle2 className="w-10 h-10" />
               </div>
               <h4 className="text-xl font-bold text-slate-900">
-                Redirecionando para o WhatsApp...
+                {booking.isCalendar ? 'Redirecionando para o agendamento...' : 'Redirecionando para o WhatsApp...'}
               </h4>
               <p className="text-slate-600 text-sm leading-relaxed max-w-xs mx-auto">
-                Se a janela não abrir automaticamente, clique no botão abaixo para conversar com nosso consultor.
+                {booking.isCalendar
+                  ? 'Se a janela não abrir automaticamente, clique no botão abaixo para agendar seu diagnóstico.'
+                  : 'Se a janela não abrir automaticamente, clique no botão abaixo para agendar seu diagnóstico.'}
               </p>
 
               <div className="pt-2 flex flex-col gap-2.5 justify-center">
                 <a
-                  href={`https://wa.me/5567998190294?text=${encodeURIComponent('Olá, venho através da página. Gostaria de falar com consultor.')}`}
+                  href={booking.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl border border-emerald-300/60 ring-2 ring-emerald-500/20 text-sm transition shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider"
                 >
-                  Falar com consultor <ArrowRight className="w-4 h-4" />
+                  Agendar diagnóstico <ArrowRight className="w-4 h-4" />
                 </a>
                 <button
                   onClick={resetAndClose}
@@ -230,7 +232,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, defaultPl
                     <span>Processando...</span>
                   ) : (
                     <>
-                      <span>Falar com consultor</span>
+                      <span>Agendar diagnóstico</span>
                       <ArrowRight className="w-5 h-5" />
                     </>
                   )}

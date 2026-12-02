@@ -282,7 +282,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: '4',
     question: 'Qual é a duração do programa de capacitação?',
-    answer: 'A duração varia entre 4 meses, 6 meses ou 8 meses. O ciclo ideal é definido estrategicamente conforme o contexto, o porte da equipe e os objetivos comerciais específicos da sua empresa.',
+    answer: 'A duração e a carga horária dependem do diagnóstico e da necessidade da sua empresa. O ciclo ideal é definido estrategicamente conforme o contexto, o porte da equipe e os objetivos comerciais específicos do negócio.',
     category: 'duracao'
   },
   {

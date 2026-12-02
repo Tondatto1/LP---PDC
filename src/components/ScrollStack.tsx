@@ -1,6 +1,5 @@
 import React, { useLayoutEffect, useRef, useCallback } from 'react';
 import type { ReactNode } from 'react';
-import Lenis from 'lenis';
 import './ScrollStack.css';
 
 export interface ScrollStackItemProps {
@@ -45,7 +44,6 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const stackCompletedRef = useRef(false);
   const animationFrameRef = useRef<number | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
   const cardsRef = useRef<HTMLElement[]>([]);
   const lastTransformsRef = useRef(new Map<number, { translateY: number; scale: number; rotation: number; blur: number }>());
   const rafPendingRef = useRef(false);
@@ -122,7 +120,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
       const triggerEnd = cardTop - scaleEndPositionPx;
       const pinStart = cardTop - stackPositionPx - itemStackDistance * i;
-      const pinEnd = endElementTop - containerHeight / 2;
+      const pinEnd = Math.max(pinStart, endElementTop - containerHeight / 2);
 
       const scaleProgress = calculateProgress(scrollTop, triggerStart, triggerEnd);
       const targetScale = baseScale + i * itemScale;
@@ -201,9 +199,10 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
   const handleScroll = useCallback(() => {
     if (rafPendingRef.current) return;
     rafPendingRef.current = true;
-    requestAnimationFrame(() => {
+    animationFrameRef.current = requestAnimationFrame(() => {
       updateCardTransforms();
       rafPendingRef.current = false;
+      animationFrameRef.current = null;
     });
   }, [updateCardTransforms]);
 
@@ -237,14 +236,29 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
       handleScroll();
     };
 
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            measurePositions();
+            handleScroll();
+          })
+        : null;
+
+    if (resizeObserver) {
+      resizeObserver.observe(document.body);
+      resizeObserver.observe(scroller);
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      resizeObserver?.disconnect();
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = null;
       }
       stackCompletedRef.current = false;
       cardsRef.current = [];

@@ -137,12 +137,14 @@ const LightRays: React.FC<LightRaysProps> = ({
       cleanupFunctionRef.current = null;
     }
 
+    let isCancelled = false;
+
     const initializeWebGL = async () => {
-      if (!containerRef.current) return;
+      if (!containerRef.current || isCancelled) return;
 
       await new Promise(resolve => setTimeout(resolve, 10));
 
-      if (!containerRef.current) return;
+      if (!containerRef.current || isCancelled) return;
 
       const renderer = new Renderer({
         dpr: Math.min(window.devicePixelRatio, 1.25),
@@ -297,6 +299,7 @@ void main() {
         renderer.dpr = Math.min(window.devicePixelRatio, 1.25);
 
         const { clientWidth: wCSS, clientHeight: hCSS } = containerRef.current;
+        if (wCSS === 0 || hCSS === 0) return;
         renderer.setSize(wCSS, hCSS);
 
         const dpr = renderer.dpr;
@@ -372,6 +375,7 @@ void main() {
     initializeWebGL();
 
     return () => {
+      isCancelled = true;
       if (cleanupFunctionRef.current) {
         cleanupFunctionRef.current();
         cleanupFunctionRef.current = null;
@@ -411,6 +415,7 @@ void main() {
     u.distortion.value = distortion;
 
     const { clientWidth: wCSS, clientHeight: hCSS } = containerRef.current;
+    if (wCSS === 0 || hCSS === 0) return;
     const dpr = renderer.dpr;
     const { anchor, dir } = getAnchorAndDir(raysOrigin, wCSS * dpr, hCSS * dpr);
     u.rayPos.value = anchor;

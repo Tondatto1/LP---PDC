@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sprout, PhoneCall, Menu, X, ArrowRight } from 'lucide-react';
+import { PhoneCall, Menu, X, ArrowRight } from 'lucide-react';
 import GooeyNav from './GooeyNav';
 
 interface HeaderProps {
